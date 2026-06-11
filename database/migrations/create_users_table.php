@@ -18,8 +18,6 @@ return new class extends Migration
 
             // custom fields
             $table->string('external_id')->nullable()->unique();
-            $table->string('card_uid')->nullable()->unique();
-
             $table->boolean('is_active')->default(true);
 
             $table->rememberToken();
