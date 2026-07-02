@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\OfficeAttendance\StoreOfficeAttendanceAction;
+use App\Actions\OfficeAttendance\UpdateOfficeAttendanceAction;
 use App\Models\OfficeAttendance;
 use Illuminate\Http\Request;
 
@@ -13,19 +15,14 @@ class OfficeAttendanceController extends Controller
             'user',
             'office',
             'reviewer'
-        ])->latest()->get();
+        ])->get();
     }
 
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'user_id' => ['required', 'exists:users,id'],
-            'office_id' => ['required', 'exists:offices,id'],
-            'attendance_date' => ['required', 'date'],
-            'notes' => ['nullable', 'string'],
-        ]);
-
-        return OfficeAttendance::create($validated);
+    public function store(
+        Request $request,
+        StoreOfficeAttendanceAction $action
+    ) {
+        return $action->execute($request);
     }
 
     public function show(OfficeAttendance $officeAttendance)
@@ -39,18 +36,13 @@ class OfficeAttendanceController extends Controller
 
     public function update(
         Request $request,
-        OfficeAttendance $officeAttendance
+        OfficeAttendance $officeAttendance,
+        UpdateOfficeAttendanceAction $action
     ) {
-        $validated = $request->validate([
-            'office_id' => ['sometimes', 'exists:offices,id'],
-            'attendance_date' => ['sometimes', 'date'],
-            'notes' => ['nullable', 'string'],
-            'status' => ['sometimes', 'string'],
-        ]);
-
-        $officeAttendance->update($validated);
-
-        return $officeAttendance->fresh();
+        return $action->execute(
+            $request,
+            $officeAttendance
+        );
     }
 
     public function destroy(

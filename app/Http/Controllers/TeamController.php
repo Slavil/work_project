@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Team\StoreTeamAction;
 use App\Models\Team;
 use Illuminate\Http\Request;
 
@@ -12,14 +13,11 @@ class TeamController extends Controller
         return Team::with('users')->get();
     }
 
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'is_active' => ['boolean'],
-        ]);
-
-        return Team::create($validated);
+    public function store(
+        Request $request,
+        StoreTeamAction $action
+    ) {
+        return $action->execute($request);
     }
 
     public function show(Team $team)

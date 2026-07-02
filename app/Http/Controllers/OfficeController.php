@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Office\StoreOfficeAction;
 use App\Models\Office;
 use Illuminate\Http\Request;
 
@@ -12,15 +13,11 @@ class OfficeController extends Controller
         return Office::latest()->get();
     }
 
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'capacity' => ['nullable', 'integer', 'min:1'],
-            'is_active' => ['boolean'],
-        ]);
-
-        return Office::create($validated);
+    public function store(
+        Request $request,
+        StoreOfficeAction $action
+    ) {
+        return $action->execute($request);
     }
 
     public function show(Office $office)
@@ -28,8 +25,10 @@ class OfficeController extends Controller
         return $office;
     }
 
-    public function update(Request $request, Office $office)
-    {
+    public function update(
+        Request $request,
+        Office $office
+    ) {
         $validated = $request->validate([
             'name' => ['sometimes', 'string', 'max:255'],
             'capacity' => ['nullable', 'integer', 'min:1'],

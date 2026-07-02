@@ -16,7 +16,7 @@ return new class extends Migration
                 ->cascadeOnDelete();
 
             $table->date('work_date');
-
+            // 5 показва общия брой допустими цифри, 2 показва двете след десетичната запетая
             $table->decimal('hours', 5, 2);
 
             $table->string('status')

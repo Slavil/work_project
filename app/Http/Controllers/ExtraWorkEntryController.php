@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\ExtraWorkEntry\StoreExtraWorkEntryAction;
 use App\Models\ExtraWorkEntry;
 use Illuminate\Http\Request;
 
@@ -14,16 +15,11 @@ class ExtraWorkEntryController extends Controller
             ->get();
     }
 
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'user_id' => ['required', 'exists:users,id'],
-            'work_date' => ['required', 'date'],
-            'hours' => ['required', 'numeric', 'min:0.25'],
-            'description' => ['nullable', 'string'],
-        ]);
-
-        return ExtraWorkEntry::create($validated);
+    public function store(
+        Request $request,
+        StoreExtraWorkEntryAction $action
+    ) {
+        return $action->execute($request);
     }
 
     public function show(
